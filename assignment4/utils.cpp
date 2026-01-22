@@ -1,23 +1,16 @@
-#include <algorithm>
-#include <string>
-#include <tuple>
+#include "spellcheck.h"
 
+#include <iostream>
+#include <string>
+#include <vector>      
+#include <tuple>
+#include <numeric>
+#include <algorithm> 
 bool operator<(const Token& a, const Token& b) {
   return std::tie(a.src_offset, a.content) < std::tie(b.src_offset, b.content);
 }
 
 bool operator<(const Misspelling& a, const Misspelling& b) { return a.token < b.token; }
-
-template <typename Iterator, typename UnaryPred>
-std::vector<Iterator> find_all(Iterator begin, Iterator end, UnaryPred pred) {
-  std::vector<Iterator> its{begin};
-  for (auto it = begin; it != end; ++it) {
-    if (pred(*it))
-      its.push_back(it);
-  }
-  its.push_back(end);
-  return its;
-}
 
 void Token::clean(const std::string& source) {
   auto begin = source.begin() + src_offset;

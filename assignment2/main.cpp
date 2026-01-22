@@ -13,8 +13,9 @@
 #include <set>
 #include <string>
 #include <unordered_set>
-
-std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
+#include<sstream>
+#include<cctype>
+std::string kYourName = "Aijo Karen"; // Don't forget to change this!
 
 /**
  * Takes in a file name and returns a set containing all of the applicant names as a set.
@@ -28,7 +29,14 @@ std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
  * to also change the corresponding functions in `utils.h`.
  */
 std::set<std::string> get_applicants(std::string filename) {
-  // STUDENT TODO: Implement this function.
+  std::set<std::string> A_list;
+  std::ifstream file(filename);
+
+  std::string line;
+  while(std::getline(file,line)){  
+    A_list.insert(line);
+  }
+  return A_list;
 }
 
 /**
@@ -39,8 +47,31 @@ std::set<std::string> get_applicants(std::string filename) {
  * @param students  The set of student names.
  * @return          A queue containing pointers to each matching name.
  */
+std::string Get_upper(const std::string& name){
+  std::string al;
+  if(name.empty()){
+    return al;
+  }
+  for(size_t i=0;i<name.size();i++){
+    if(i==0){
+      al+=name[i];
+    }
+    if(name[i]==' '&&(i+1)<name.size()){
+      al+=name[i+1];
+    }
+  }
+  return al;
+}
 std::queue<const std::string*> find_matches(std::string name, std::set<std::string>& students) {
   // STUDENT TODO: Implement this function.
+  std::queue<const std::string*>result;
+  std::string true_name=Get_upper(name);  
+  for(const std::string& studentName:students){
+    if(true_name==Get_upper(studentName)){
+      result.push(&studentName);
+    }
+  }
+  return result;
 }
 
 /**
@@ -55,6 +86,14 @@ std::queue<const std::string*> find_matches(std::string name, std::set<std::stri
  */
 std::string get_match(std::queue<const std::string*>& matches) {
   // STUDENT TODO: Implement this function.
+  while(!matches.empty()){
+    const std::string *name=matches.front();
+    matches.pop();
+    if(name->find("i")!=std::string::npos){
+      return *name;
+    }
+  }
+  return "";
 }
 
 /* #### Please don't remove this line! #### */

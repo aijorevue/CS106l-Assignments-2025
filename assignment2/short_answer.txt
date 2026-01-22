@@ -5,7 +5,8 @@ Marriage Pact
 -------------
 
 Q1. It is your choice to use either an ordered or unordered set. In a few sentences, what are some of the tradeoffs between the two? Additionally, please give an example (that has not been shown in lecture) of a valid hash function that could be used to hash student names for an unordered set.
-A1. TODO
+A1. 时间复杂度：无序集合（通常基于哈希表）在平均情况下提供 $O(1)$ 的查找、插入和删除速度，效率极高。而有序集合（通常基于红黑树或平衡二叉搜索树）的操作时间复杂度为 $O(\log n)$。元素顺序：有序集合始终保持元素处于排序状态，非常适合执行范围查询（例如“获取名字在 A 到 M 之间的所有学生”）。无序集合则不保证任何顺序，遍历时的顺序通常是随机的。内存开销：无序集合需要预留桶（buckets）空间以减少哈希冲突；有序集合则需要额外的指针（左孩子、右孩子、父节点）来维持树状结构。
 
 Q2. Note that we are saving pointers to names in the queue, not names themselves. Why might this be desired in this problem? What happens if the original set where the names are stored goes out of scope and the pointers are referenced?
-A2. TODO
+A2. std::string 是一个动态分配内存的对象。如果直接存储字符串副本，每匹配到一个名字，程序都要执行一次深度拷贝（Deep Copy），包括分配新内存和复制字符内容。而指针的大小（通常是 4 或 8 字节）远小于长字符串，存储指针仅需复制一个内存地址，极大提高了效率。
+内存失效：当原始的 set 离开其作用域（Scope）时，它的析构函数会被调用，set 内部存储的所有字符串对象都会被销毁，其占用的内存会被归还给操作系统。

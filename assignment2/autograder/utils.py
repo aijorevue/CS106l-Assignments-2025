@@ -55,7 +55,11 @@ def _install_requirement(package: str):
     import sys
 
     subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", package],
+        [
+            sys.executable, "-m", "pip", "install", package, 
+            "-i", "http://pypi.tuna.tsinghua.edu.cn/simple", 
+            "--trusted-host", "pypi.tuna.tsinghua.edu.cn"
+        ],
         stdout=subprocess.DEVNULL,
     )
 
@@ -80,7 +84,11 @@ def _install_requirements():
 
     if check_pip_update():
         subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", "-U", "pip"],
+            [
+                sys.executable, "-m", "pip", "install", "-U", "pip",
+                "-i", "http://pypi.tuna.tsinghua.edu.cn/simple", 
+                "--trusted-host", "pypi.tuna.tsinghua.edu.cn"
+            ],
             stdout=subprocess.DEVNULL,
         )
 

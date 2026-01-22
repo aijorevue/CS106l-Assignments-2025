@@ -25,9 +25,10 @@ const std::string COURSES_NOT_OFFERED_PATH = "student_output/courses_not_offered
  * Hint: Remember what types C++ streams work with?!
  */
 struct Course {
-  /* STUDENT TODO */ title;
-  /* STUDENT TODO */ number_of_units;
-  /* STUDENT TODO */ quarter;
+  std::string title;
+  std::string number_of_units;
+  //你知道的number_of_units要被转换成string
+  std::string quarter;
 };
 
 /**
@@ -58,9 +59,27 @@ struct Course {
  * @param filename The name of the file to parse.
  * @param courses  A vector of courses to populate.
  */
-void parse_csv(std::string filename, std::vector<Course> courses) {
+void parse_csv(std::string filename, std::vector<Course>& courses) {
   /* (STUDENT TODO) Your code goes here... */
-}
+   std::ifstream ifs(filename);
+
+  std::string t;
+  std::getline(ifs, t);
+  while(std::getline(ifs, t)) {
+    std::stringstream ss(t);
+    std::string title, quarter,numberofunits;
+
+    std::getline(ss, title, ',');
+    std::getline(ss, numberofunits, ',');
+    std::getline(ss, quarter, ',');
+
+    Course c;
+    c.title=title;
+    c.number_of_units=numberofunits;
+    c.quarter=quarter;
+    courses.push_back(c);
+  }
+ }
 
 /**
  * This function has TWO requirements.
@@ -80,8 +99,25 @@ void parse_csv(std::string filename, std::vector<Course> courses) {
  * @param all_courses A vector of all courses gotten by calling `parse_csv`.
  *                    This vector will be modified by removing all offered courses.
  */
-void write_courses_offered(std::vector<Course> all_courses) {
+void write_courses_offered(std::vector<Course>& all_courses) {
   /* (STUDENT TODO) Your code goes here... */
+  std::ofstream oss(COURSES_OFFERED_PATH);
+  oss<<"Title,Number of Units,Quarter"<<std::endl;
+  std::vector<Course> Current;
+  int count=0;
+  for(int i=0;i<all_courses.size();i++){
+    //检索是否符合要求，这个学期开设课程的时间！='null';
+    if(all_courses[i].quarter!="null"){
+    //将符合要求的课程流输入
+      oss<<all_courses[i].title<<","<<all_courses[i].number_of_units<<","<<all_courses[i].quarter<<std::endl;
+      //将符合要求的部分保存到临时数据
+      Current.push_back(all_courses[i]);
+    }
+  }
+  for(const auto&temp: Current){
+     if(temp.quarter!="null")
+     delete_elem_from_vector(all_courses,temp);
+   }
 }
 
 /**
@@ -99,6 +135,11 @@ void write_courses_offered(std::vector<Course> all_courses) {
  */
 void write_courses_not_offered(std::vector<Course> unlisted_courses) {
   /* (STUDENT TODO) Your code goes here... */
+  std::ofstream oss(COURSES_NOT_OFFERED_PATH);
+  oss<<"Title,Number of Units,Quarter"<<std::endl;
+  for(int i=0;i<unlisted_courses.size();i++){
+       oss<<unlisted_courses[i].title<<","<<unlisted_courses[i].number_of_units<<","<<unlisted_courses[i].quarter<<std::endl;  
+  }
 }
 
 int main() {

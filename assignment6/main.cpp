@@ -9,6 +9,7 @@
 #include <vector>
 
 /** STUDENT_TODO: You will need to include a relevant header file here! */
+#include<optional>
 
 #include "autograder/utils.hpp"
 
@@ -52,18 +53,24 @@ public:
    * @param course_title The title of the course to find.
    * @return You will need to figure this out!
    */
-  FillMeIn find_course(std::string course_title)
+  std::optional<Course> find_course(std::string course_title)
   {
     /* STUDENT_TODO: Implement this method! You will need to change the return
      * type. */
+    //auto i:courses也可以，但这样就增加了不必要的拷贝 
+    for(const auto& i:courses){
+      if(course_title==i.title){
+        return i;
+      }
+    }
+    return std::nullopt;
   }
 
 private:
   std::vector<Course> courses;
 };
 
-int
-main(int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   static_assert(
     !std::is_same_v<std::invoke_result_t<decltype (&CourseDatabase::find_course), 
@@ -80,8 +87,22 @@ main(int argc, char* argv[])
     STUDENT_TODO: Populate the output string with the right information to print
     Please pay special attention to the README here
     ********************************************************/
-
+    //if (course.has_value()) {
+//    std::cout << "Found course: " << course->title << ","
+//            << course->number_of_units << "," << course->quarter << "\n";
+//} else {
+//    std::cout << "Course not found.\n";
+//}
     std::string output = /* STUDENT_TODO */
+                          course
+                          .transform([](const Course& c){
+                            return "Found course: " + c.title +","
+            +c.number_of_units + "," + c.quarter;
+                          })
+                          .or_else([](){
+                            return std::optional<std::string>("Course not found.");
+                          })
+                          .value();
 
     /********************************************************
      DO NOT MODIFY ANYTHING BELOW THIS LINE PLEASE
